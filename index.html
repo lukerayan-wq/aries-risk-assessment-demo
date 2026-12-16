@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>ARIES — Risk Assessment Demo</title>
+  <meta name="description" content="ARIES Business Risk Assessment Demo — Interactive static launch-readiness walkthrough using deterministic simulated rules and fictional scenarios (not live AI).">
+  <link rel="stylesheet" href="styles.css">
+  <script src="demo_data.js" defer></script>
+  <script src="demo_api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button id="home-link" class="brand" type="button">
+      <span class="mark" aria-hidden="true">A</span>
+      <span>
+        <strong>ARIES</strong>
+        <small>Business Risk Assessment Demo · Simulated Launch Readiness</small>
+      </span>
+    </button>
+    <div class="top-right">
+      <span class="pill offline" title="Deterministic browser fixture with zero live backend calls">PUBLIC DEMO · SIMULATED AI ONLY</span>
+      <button id="tour-toggle-btn" class="button small" type="button">Guide / Start Tour</button>
+      <button id="reset-demo-btn" class="button small outline" type="button">Reset Demo</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section id="tour-banner" class="tour-banner" aria-label="Optional onboarding walkthrough">
+      <div class="tour-copy">
+        <span class="tour-badge" id="tour-step-badge">Optional Guide · Step 1 of 4</span>
+        <span id="tour-step-text">Start here: register a business idea (or choose a sample preset) to auto-create a Business Profile.</span>
+      </div>
+      <div class="buttons">
+        <button id="tour-action-btn" class="button small primary" type="button">Try Step Now</button>
+        <button id="tour-skip-btn" class="button small" type="button">Hide Tour</button>
+      </div>
+    </section>
+
+    <div class="crumb" id="crumb"></div>
+    <div id="app"></div>
+
+    <footer class="demo-footer-note" role="note">
+      <strong>Simulated Demo Environment:</strong> Runs 100% locally in your browser using deterministic rules and fictional data (zero external network calls, login, or live LLM inference). Changes persist only in your browser storage (<code>localStorage</code>) — please use illustrative examples only and do not enter real confidential, proprietary, or personal data.
+    </footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modal-layer">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">Update</h2>
+          <p id="modal-subtitle"></p>
+        </div>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-content"></div>
+    </section>
+  </div>
+
+  <div id="tour-popover" class="tour-popover hidden" role="dialog" aria-modal="false" aria-labelledby="tour-popover-title">
+    <div class="tour-popover-head">
+      <span class="tour-badge" id="tour-popover-step">Guided Tour · 1 of 6</span>
+      <button id="tour-popover-skip" class="icon-btn tour-close-btn" type="button" aria-label="Skip guided tour">&times;</button>
+    </div>
+    <h3 id="tour-popover-title">Welcome to ARIES</h3>
+    <p id="tour-popover-text"></p>
+    <div class="tour-popover-foot">
+      <button id="tour-popover-back" class="button small" type="button">Back</button>
+      <div class="buttons">
+        <button id="tour-popover-skip-btn" class="button small" type="button">Skip</button>
+        <button id="tour-popover-next" class="button small primary" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" class="toast hidden"></div>
+</body>
+</html>
